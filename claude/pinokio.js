@@ -12,7 +12,8 @@ module.exports = {
         skip: true
       },
       env: {
-        CLAUDE_CODE_GIT_BASH_PATH: "{{kernel.path('bin/miniconda/Library/bin/bash.exe')}}"
+        CLAUDE_CODE_GIT_BASH_PATH: "{{kernel.path('bin/miniconda/Library/bin/bash.exe')}}",
+        CLAUDE_CONFIG_DIR: "{{kernel.path('api/pmoves-claude-code/claude-config')}}"
       },
       message: "npx -y @anthropic-ai/claude-code@latest {{args.prompt ? JSON.stringify(args.prompt) : ''}}",
       path: "{{args.cwd}}",
@@ -24,6 +25,9 @@ module.exports = {
     id: "run",
     method: "shell.run",
     params: {
+      env: {
+        CLAUDE_CONFIG_DIR: "{{kernel.path('api/pmoves-claude-code/claude-config')}}"
+      },
       message: "npx -y @anthropic-ai/claude-code@latest {{args.prompt ? '\"' + args.prompt + '\"' : ''}}",
       path: "{{args.cwd}}",
       input: true,
